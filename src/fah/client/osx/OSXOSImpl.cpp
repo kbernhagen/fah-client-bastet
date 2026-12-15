@@ -446,7 +446,8 @@ void OSXOSImpl::noteScreenIdle() {
    dispatch_time(DISPATCH_TIME_NOW, SCREEN_NOTIFICATION_EXPIRES * NSEC_PER_SEC);
   bool wasIdle = screenIdle;
   screenIdle = true;
-  dispatch_after(screenIdleExpiry + NSEC_PER_SEC, dispatch_get_main_queue(), ^{
+  dispatch_after(dispatch_time(screenIdleExpiry, NSEC_PER_SEC),
+                 dispatch_get_main_queue(), ^{
     updateSystemIdle();
   });
   if (!wasIdle) delayedUpdateSystemIdle(5);
@@ -457,7 +458,8 @@ void OSXOSImpl::noteScreenNotIdle() {
   screenNotIdleExpiry =
    dispatch_time(DISPATCH_TIME_NOW, SCREEN_NOTIFICATION_EXPIRES * NSEC_PER_SEC);
   screenNotIdle = true;
-  dispatch_after(screenNotIdleExpiry + NSEC_PER_SEC,dispatch_get_main_queue(),^{
+  dispatch_after(dispatch_time(screenNotIdleExpiry, NSEC_PER_SEC),
+                 dispatch_get_main_queue(), ^{
     updateSystemIdle();
   });
   updateSystemIdle();
